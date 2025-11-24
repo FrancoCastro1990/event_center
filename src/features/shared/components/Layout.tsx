@@ -4,7 +4,7 @@
  */
 
 import { Link, useLocation } from 'react-router-dom';
-import { Home, LayoutDashboard, Menu } from 'lucide-react';
+import { Home, LayoutDashboard, Menu, Calendar } from 'lucide-react';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -52,6 +52,17 @@ export function Layout({ children }: LayoutProps) {
               >
                 <LayoutDashboard className="w-5 h-5" />
                 <span className="hidden md:inline font-medium">Dashboard</span>
+              </Link>
+              <Link
+                to="/events"
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 ${
+                  isActive('/events')
+                    ? 'bg-white text-secondary-900 shadow-md'
+                    : 'text-white hover:bg-white/20'
+                }`}
+              >
+                <Calendar className="w-5 h-5" />
+                <span className="hidden md:inline font-medium">Eventos</span>
               </Link>
             </nav>
           </div>

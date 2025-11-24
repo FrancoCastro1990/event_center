@@ -8,6 +8,7 @@ import '@fontsource-variable/ibm-plex-sans';
 import './index.css';
 import { Layout } from './features/shared';
 import { Dashboard } from './features/dashboard';
+import { EventsExplorer } from './features/events-explorer';
 
 /**
  * Enable MSW Mocking
@@ -47,6 +48,7 @@ enableMocking().then(() => {
                 </div>
               } />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/events" element={<EventsExplorer />} />
             </Routes>
           </Layout>
         </BrowserRouter>
