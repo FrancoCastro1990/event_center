@@ -16,7 +16,7 @@ export function EventDetail() {
   // Loading state
   if (loading) {
     return (
-      <div className="min-h-screen bg-neutral-50 flex items-center justify-center p-8">
+      <div className="min-h-screen flex items-center justify-center p-8">
         <div className="text-center">
           <Loader2 className="w-12 h-12 text-primary-600 animate-spin mx-auto mb-4" />
           <p className="text-neutral-600">Cargando detalles del evento...</p>
@@ -28,7 +28,7 @@ export function EventDetail() {
   // Error state
   if (error) {
     return (
-      <div className="min-h-screen bg-neutral-50 flex items-center justify-center p-8">
+      <div className="min-h-screen flex items-center justify-center p-8">
         <div className="text-center max-w-md">
           <div className="w-16 h-16 bg-error-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <span className="text-3xl">⚠️</span>
@@ -50,7 +50,7 @@ export function EventDetail() {
   // Not found state
   if (!data?.event) {
     return (
-      <div className="min-h-screen bg-neutral-50 flex items-center justify-center p-8">
+      <div className="min-h-screen flex items-center justify-center p-8">
         <div className="text-center max-w-md">
           <div className="w-16 h-16 bg-warning-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <span className="text-3xl">🔍</span>
@@ -74,8 +74,8 @@ export function EventDetail() {
   const event = data.event;
 
   return (
-    <div className="min-h-screen bg-neutral-50 py-8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen py-8">
+      <div>
         {/* Back Button */}
         <Link
           to="/events"

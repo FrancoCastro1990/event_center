@@ -5,13 +5,13 @@ import { formatEventDate, formatPrice, getCategoryLabel, getCategoryColor } from
 
 export function EventCard({ event }: EventCardProps) {
   return (
-    <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 border border-neutral-200 overflow-hidden group hover:scale-[1.02] animate-scale-in">
+    <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 border border-neutral-200 overflow-hidden group hover:ring-2 hover:ring-primary-200/50 hover:brightness-[1.02] animate-scale-in">
       {/* Image */}
       <div className="relative h-48 overflow-hidden">
         <img
           src={event.imageUrl}
           alt={event.name}
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-neutral-900/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
         <div className={`absolute top-4 right-4 px-3 py-1.5 rounded-full text-sm font-medium backdrop-blur-sm shadow-md ${getCategoryColor(event.category)}`}>
@@ -44,7 +44,7 @@ export function EventCard({ event }: EventCardProps) {
           </div>
           <Link
             to={`/events/${event.id}`}
-            className="px-4 py-2 bg-gradient-primary hover:shadow-lg text-white rounded-xl transition-all duration-200 font-medium text-sm hover:scale-105 shadow-md"
+            className="px-4 py-2 bg-gradient-primary hover:shadow-xl hover:brightness-110 hover:ring-2 hover:ring-white/30 text-white rounded-xl transition-all duration-200 font-medium text-sm shadow-md"
           >
             Ver Detalles
           </Link>

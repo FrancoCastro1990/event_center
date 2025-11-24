@@ -12,8 +12,8 @@ export function EventFilters({ selectedCategory, onCategoryChange }: EventFilter
           onClick={() => onCategoryChange(category)}
           className={`px-4 py-2 rounded-xl font-medium transition-all duration-200 ${
             selectedCategory === category
-              ? 'bg-gradient-primary text-white shadow-lg hover:shadow-xl scale-105'
-              : 'bg-white text-neutral-700 border border-neutral-200 shadow-sm hover:border-primary-300 hover:bg-primary-50 hover:shadow-md hover:scale-105'
+              ? 'bg-gradient-primary text-white shadow-lg hover:shadow-xl ring-2 ring-primary-300/50 brightness-105'
+              : 'bg-white text-neutral-700 border border-neutral-200 shadow-sm hover:border-primary-300 hover:bg-primary-50 hover:shadow-md hover:ring-2 hover:ring-primary-200/50 hover:brightness-[1.02]'
           }`}
         >
           <span className={selectedCategory === category ? '' : ''}>

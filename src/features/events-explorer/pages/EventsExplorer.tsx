@@ -30,7 +30,7 @@ export function EventsExplorer() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen">
       {/* Hero Section */}
       <div className="bg-gradient-primary p-8 md:p-12 rounded-2xl mb-8 shadow-lg animate-fade-in">
         <div className="flex items-center gap-3 mb-4">
