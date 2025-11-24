@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
-import type { Event } from '../types';
+import type { EventSummary } from '../types';
 
-export const useEventsSearch = (events: Event[]) => {
+export const useEventsSearch = (events: EventSummary[]) => {
   const [searchTerm, setSearchTerm] = useState('');
 
   const filteredEvents = useMemo(() => {
@@ -10,11 +10,7 @@ export const useEventsSearch = (events: Event[]) => {
     const lowerSearch = searchTerm.toLowerCase();
     return events.filter(event =>
       event.name.toLowerCase().includes(lowerSearch) ||
-      event.description.toLowerCase().includes(lowerSearch) ||
-      event.location.toLowerCase().includes(lowerSearch) ||
-      event.venue.toLowerCase().includes(lowerSearch) ||
-      event.organizer.toLowerCase().includes(lowerSearch) ||
-      event.tags.some(tag => tag.toLowerCase().includes(lowerSearch))
+      event.location.toLowerCase().includes(lowerSearch)
     );
   }, [events, searchTerm]);
 

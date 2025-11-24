@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
-import type { Event, EventCategory } from '../types';
+import type { EventSummary, EventCategory } from '../types';
 
-export const useEventsFilter = (events: Event[]) => {
+export const useEventsFilter = (events: EventSummary[]) => {
   const [selectedCategory, setSelectedCategory] = useState<EventCategory | 'all'>('all');
 
   const filteredEvents = useMemo(() => {

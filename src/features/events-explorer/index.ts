@@ -1,2 +1,3 @@
 export { EventsExplorer } from './pages/EventsExplorer';
-export type { Event, EventCategory } from './types';
+export { EventDetail } from './pages/EventDetail';
+export type { Event, EventCategory, EventSummary, EventDetail as EventDetailType } from './types';

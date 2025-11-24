@@ -2,3 +2,8 @@ export { SearchBar } from './SearchBar';
 export { EventFilters } from './EventFilters';
 export { EventCard } from './EventCard';
 export { EventGrid } from './EventGrid';
+export { EventDetailHeader } from './EventDetailHeader';
+export { EventDetailInfo } from './EventDetailInfo';
+export { EventDetailStats } from './EventDetailStats';
+export { EventDetailDescription } from './EventDetailDescription';
+export { EventDetailTags } from './EventDetailTags';

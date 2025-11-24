@@ -1,5 +1,27 @@
-// Event domain type
-export interface Event {
+// Event category type
+export type EventCategory = 'conference' | 'workshop' | 'concert' | 'meetup' | 'webinar' | 'sports' | 'festival';
+
+/**
+ * Event Summary (REST API)
+ * Basic event information for listing and grid display
+ * Returned by GET /api/events
+ */
+export interface EventSummary {
+  id: string;
+  name: string;
+  date: string; // ISO date string
+  location: string;
+  category: EventCategory;
+  imageUrl: string;
+  price: number; // 0 for free events
+}
+
+/**
+ * Event Detail (GraphQL API)
+ * Complete event information including organizer, attendees, and description
+ * Returned by GraphQL GetEventById query
+ */
+export interface EventDetail {
   id: string;
   name: string;
   description: string;
@@ -17,21 +39,24 @@ export interface Event {
   tags: string[];
 }
 
-export type EventCategory = 'conference' | 'workshop' | 'concert' | 'meetup' | 'webinar' | 'sports' | 'festival';
+/**
+ * @deprecated Use EventDetail instead. Kept for backward compatibility.
+ */
+export type Event = EventDetail;
 
 // Service interface
 export interface IEventsExplorerService {
-  getAllEvents(): Promise<Event[]>;
-  getEventById(id: string): Promise<Event>;
+  getAllEvents(): Promise<EventSummary[]>;
+  getEventById(id: string): Promise<EventDetail>;
 }
 
 // Component props interfaces
 export interface EventCardProps {
-  event: Event;
+  event: EventSummary;
 }
 
 export interface EventGridProps {
-  events: Event[];
+  events: EventSummary[];
   loading?: boolean;
 }
 

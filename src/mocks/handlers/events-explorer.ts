@@ -1,7 +1,8 @@
 import { http, HttpResponse } from 'msw';
-import type { Event } from '@/features/events-explorer/types';
+import type { EventSummary, EventDetail } from '@/features/events-explorer/types';
 
-const mockEvents: Event[] = [
+// Full event data (used for GraphQL, kept here for reference)
+export const mockEventsDetail: EventDetail[] = [
   {
     id: '1',
     name: 'React Summit 2025',
@@ -140,19 +141,20 @@ const mockEvents: Event[] = [
   },
 ];
 
+// Summary data for REST API (basic fields only)
+const mockEventsSummary: EventSummary[] = mockEventsDetail.map(event => ({
+  id: event.id,
+  name: event.name,
+  date: event.date,
+  location: event.location,
+  category: event.category,
+  imageUrl: event.imageUrl,
+  price: event.price,
+}));
+
 export const eventsExplorerHandlers = [
+  // GET /api/events - Returns summary data only (for listing)
   http.get('/api/events', () => {
-    return HttpResponse.json<Event[]>(mockEvents);
-  }),
-
-  http.get('/api/events/:id', ({ params }) => {
-    const { id } = params;
-    const event = mockEvents.find(e => e.id === id);
-
-    if (!event) {
-      return new HttpResponse(null, { status: 404 });
-    }
-
-    return HttpResponse.json<Event>(event);
+    return HttpResponse.json<EventSummary[]>(mockEventsSummary);
   }),
 ];
